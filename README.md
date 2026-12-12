@@ -1,1 +1,1 @@
-# ai-pr-reviewer
+# PR Reviewer

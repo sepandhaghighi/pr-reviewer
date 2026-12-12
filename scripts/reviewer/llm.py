@@ -81,7 +81,7 @@ def call_llm(ai: AIConfig, system_prompt: str, user_prompt: str) -> str:
     }
     if ai.provider == "openrouter":
         headers["HTTP-Referer"] = os.environ.get("GITHUB_SERVER_URL", "https://github.com")
-        headers["X-Title"] = os.environ.get("GITHUB_REPOSITORY", "ai-pr-reviewer")
+        headers["X-Title"] = os.environ.get("GITHUB_REPOSITORY", "pr-reviewer")
 
     _, raw = http_request(url, method="POST", headers=headers, body=json.dumps(payload), timeout=120)
     data = json.loads(raw)

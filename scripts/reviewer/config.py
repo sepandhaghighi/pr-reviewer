@@ -10,7 +10,7 @@ from reviewer.utils import ReviewerError
 
 @dataclass(frozen=True)
 class ReviewerConfig:
-    mention: str = "@ai-reviewer review"
+    mention: str = "@pr-reviewer review"
     allowed_users: list[str] = field(default_factory=list)
     post_pr_comment: bool = True
     review_event: str = "COMMENT"
@@ -69,7 +69,7 @@ def load_config(path: str) -> AppConfig:
 
     return AppConfig(
         reviewer=ReviewerConfig(
-            mention=str(rev.get("mention", "@ai-reviewer review")).strip(),
+            mention=str(rev.get("mention", "@pr-reviewer review")).strip(),
             allowed_users=[str(u).strip().lstrip("@").lower() for u in rev.get("allowed_users", []) if str(u).strip()],
             post_pr_comment=bool(rev.get("post_pr_comment", True)),
             review_event=review_event,

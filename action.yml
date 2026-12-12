@@ -1,4 +1,4 @@
-name: AI PR Reviewer
+name: PR Reviewer
 description: AI-powered GitHub Pull Request reviewer
 
 author: Your Name
@@ -17,9 +17,9 @@ inputs:
     required: true
 
   config_path:
-    description: Path to the reviewer configuration file
+    description: Path to the PR Reviewer configuration file
     required: false
-    default: .ai-reviewer.toml
+    default: .pr-reviewer.toml
 
   python_version:
     description: Python version
@@ -46,5 +46,5 @@ runs:
         GITHUB_SERVER_URL: ${{ github.server_url }}
         BOT_GITHUB_TOKEN: ${{ inputs.bot_github_token }}
         AI_API_KEY: ${{ inputs.ai_api_key }}
-        AI_REVIEWER_CONFIG: ${{ inputs.config_path }}
-      run: python "${{ github.action_path }}/scripts/ai_reviewer.py"
+        PR_REVIEWER_CONFIG: ${{ inputs.config_path }}
+      run: python "${{ github.action_path }}/scripts/main.py"

@@ -22,7 +22,7 @@ class GitHubClient:
             "Authorization": f"Bearer {self.token}",
             "Accept": accept,
             "X-GitHub-Api-Version": "2022-11-28",
-            "User-Agent": "serverless-ai-pr-reviewer/1.0",
+            "User-Agent": "pr-reviewer/0.1",
         }
 
     def get_pr(self, pr_number: int) -> dict[str, Any]:
