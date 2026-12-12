@@ -648,8 +648,8 @@ def test_run_uses_empty_token_when_both_missing(
     event_file,
 ):
     setup_review(monkeypatch, event_file)
-    monkeypatch.delenv("BOT_GITHUB_TOKEN")
-    monkeypatch.delenv("GITHUB_TOKEN")
+    monkeypatch.delenv("BOT_GITHUB_TOKEN", raising=False)
+    monkeypatch.delenv("GITHUB_TOKEN", raising=False)
 
     class FakeGitHub:
         def __init__(self, token, repo):

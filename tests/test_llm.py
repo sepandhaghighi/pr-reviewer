@@ -55,7 +55,7 @@ def test_gemini_success(ai_config, monkeypatch):
 
 
 def test_gemini_model_path_not_duplicated(ai_config, monkeypatch):
-    monkeypatch.setenv("TEST_AI_KEY", "secret")
+    monkeypatch.setenv("AI_API_KEY", "secret")
     ai_config = AIConfig(model="models/custom-model")
 
     captured = {}
@@ -77,7 +77,7 @@ def test_gemini_model_path_not_duplicated(ai_config, monkeypatch):
 
 
 def test_gemini_custom_base_url(ai_config, monkeypatch):
-    monkeypatch.setenv("TEST_AI_KEY", "secret")
+    monkeypatch.setenv("AI_API_KEY", "secret")
     ai_config = AIConfig(base_url="https://custom.example/v1")
 
     captured = {}
